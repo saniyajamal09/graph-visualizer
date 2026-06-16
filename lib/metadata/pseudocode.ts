@@ -1,0 +1,127 @@
+export type PseudocodeEntry = {
+  lines: string[];
+};
+
+export const PSEUDOCODE: Record<string, PseudocodeEntry> = {
+  bfs: {
+    lines: [
+      "BFS(graph, start):",
+      "  enqueue(start); mark start visited",
+      "  while queue not empty:",
+      "    current = dequeue()",
+      "    for each neighbor of current:",
+      "      if neighbor not visited:",
+      "        mark visited; enqueue(neighbor)",
+      "      else: skip",
+      "    mark current as processed",
+      "  return visited order",
+    ],
+  },
+  dfs: {
+    lines: [
+      "DFS(graph, start):",
+      "  mark start as visited; push to call stack",
+      "  for each neighbor of current:",
+      "    if neighbor not visited: DFS(neighbor)",
+      "    else: skip",
+      "  backtrack: pop from call stack",
+      "  mark as finalized",
+      "  return",
+    ],
+  },
+  dijkstra: {
+    lines: [
+      "DIJKSTRA(graph, start):",
+      "  dist[start] = 0; dist[others] = ∞",
+      "  add start to priority queue",
+      "  while queue not empty:",
+      "    current = extract_min()",
+      "    for each neighbor of current:",
+      "      if dist[current] + weight < dist[neighbor]:",
+      "        dist[neighbor] = dist[current] + weight",
+      "    mark current as finalized",
+      "  return dist[]",
+    ],
+  },
+  astar: {
+    lines: [
+      "A_STAR(graph, start, target):",
+      "  g[start]=0; f[start]=h(start)",
+      "  open_set = {start}",
+      "  current = node with lowest f in open_set",
+      "  if current == target: reconstruct path",
+      "  for each neighbor:",
+      "    tentative_g = g[current] + weight",
+      "    if tentative_g < g[neighbor]: update",
+      "  return path",
+      "  if open_set empty: no path",
+    ],
+  },
+  topologicalSort: {
+    lines: [
+      "TOPOLOGICAL_SORT(graph):",
+      "  compute in-degree for all nodes",
+      "  enqueue all nodes with in-degree 0",
+      "  while queue not empty:",
+      "    current = dequeue()",
+      "    for each neighbor: decrement in-degree",
+      "    if in-degree == 0: enqueue",
+      "    add current to result",
+      "  if result.size < V: cycle exists",
+      "  return result",
+    ],
+  },
+  cycleDetection: {
+    lines: [
+      "CYCLE_DETECTION(graph):",
+      "  for each unvisited node:",
+      "    DFS(node, parent=null)",
+      "      mark as visited + in rec_stack",
+      "      for each neighbor:",
+      "        if not visited: recurse",
+      "        if in rec_stack: CYCLE FOUND",
+      "      remove from rec_stack",
+      "      backtrack",
+      "  return no cycle",
+    ],
+  },
+  prim: {
+    lines: [
+      "PRIM(graph, start):",
+      "  inMST = {}; add start to MST",
+      "  add all start's edges to priority queue",
+      "  while queue not empty:",
+      "    edge = extract_min()",
+      "    if target already in MST: skip",
+      "    add edge and target to MST",
+      "    add target's edges to queue",
+      "  return MST edges",
+    ],
+  },
+  kruskal: {
+    lines: [
+      "KRUSKAL(graph):",
+      "  sort all edges by weight ascending",
+      "  DSU.init(all nodes)",
+      "  for each edge (u, v, w):",
+      "    if DSU.find(u) != DSU.find(v):",
+      "      add edge to MST",
+      "      DSU.union(u, v)",
+      "    else: skip (would create cycle)",
+      "  return MST edges",
+    ],
+  },
+  kosaraju: {
+    lines: [
+      "KOSARAJU(graph):",
+      "  Phase 1: DFS on original graph",
+      "    push nodes to stack in finish order",
+      "    record finish time of each node",
+      "  Phase 2: Reverse all edges",
+      "    process nodes in reverse finish order",
+      "    DFS on reversed graph",
+      "    each DFS tree = one SCC",
+      "  return all SCCs",
+    ],
+  },
+};
